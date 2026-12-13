@@ -50,6 +50,20 @@ input:focus{outline:2px solid var(--ac2);border-color:transparent}
 .cl{display:flex;align-items:center;gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .cl.on{border-color:var(--ac2);background:#12261e}
 .tot{margin:8px 0;color:var(--mu);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.grid3 small{display:block;color:var(--mu);font-size:12px}
+.grid3 b{font-size:16px}
+.lab2{margin:12px 0 6px;color:var(--mu);font-size:13px}
+.er{margin-bottom:8px}
+.et{display:flex;justify-content:space-between;gap:8px}
+.et b{font-size:15px}
+.et i{color:var(--mu);font-style:normal;font-size:12px}
+.eb{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}
+.eb i{display:block;height:100%;background:var(--wa)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--ac);padding:6px 0}
+.dr{border-top:1px solid var(--line);padding:6px 0}
+.ln{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;padding-left:10px}
 </style>
 </head>
 <body>
@@ -68,20 +82,21 @@ input:focus{outline:2px solid var(--ac2);border-color:transparent}
     <svg id="svg" viewBox="0 0 360 130"></svg>
     <div class="mu" id="lgd"></div>
   </div>
+  <div class="c ch" id="exp"></div>
   <div class="nav">
     <button class="nb" id="pv">‹</button>
     <div><b id="dn"></b><span id="dd"></span></div>
     <button class="nb" id="nx">›</button>
   </div>
-  <div class="row"><input type="date" id="dp" min="2027-01-01" max="2027-12-31"></div>
+  <div class="row"><input type="date" id="dp"></div>
   <div id="day"></div>
 </div>
 <script>
-var GOAL=70000,N=365,START=new Date(2027,0,1);
+var GOAL=70000,N=365,START=new Date(2026,11,13);
 var L={
-ru:{t:"Жадвал 365",cur:"сомони",goal:"Цель",saved:"Накоплено",left:"Осталось",norm:"Норма на этот день",prog:"Прогресс",closed:"закрыто дней",day:"День",amt:"Отложил за день, сомони",buy:"Покупки",name:"Название",add:"+ Добавить покупку",sum:"Сумма покупок",done:"День закрыт",plan:"Идеальный план",fact:"Факт",
+ru:{t:"Жадвал 365",cur:"сомони",goal:"Цель",saved:"Накоплено",left:"Осталось",norm:"Норма на этот день",prog:"Прогресс",closed:"закрыто дней",day:"День",amt:"Отложил за день, сомони",buy:"Покупки",name:"Название",add:"+ Добавить покупку",sum:"Сумма покупок",done:"День закрыт",plan:"Идеальный план",fact:"Факт",ex:"Расходы",ex1:"За день",ex2:"За месяц",ex3:"Всего",byname:"По названиям",bydate:"Все покупки по датам",noexp:"Пока нет покупок",
  m:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],lg:"Тоҷикӣ"},
-tg:{t:"Ҷадвал 365",cur:"сомонӣ",goal:"Мақсад",saved:"Андӯхта",left:"Боқӣ",norm:"Меъёр барои ин рӯз",prog:"Пешрафт",closed:"рӯзи басташуда",day:"Рӯз",amt:"Андӯхтаи рӯз, сомонӣ",buy:"Харидҳо",name:"Ном",add:"+ Иловаи харид",sum:"Ҷамъи харидҳо",done:"Рӯз баста шуд",plan:"Нақшаи беҳтарин",fact:"Воқеӣ",
+tg:{t:"Ҷадвал 365",cur:"сомонӣ",goal:"Мақсад",saved:"Андӯхта",left:"Боқӣ",norm:"Меъёр барои ин рӯз",prog:"Пешрафт",closed:"рӯзи басташуда",day:"Рӯз",amt:"Андӯхтаи рӯз, сомонӣ",buy:"Харидҳо",name:"Ном",add:"+ Иловаи харид",sum:"Ҷамъи харидҳо",done:"Рӯз баста шуд",plan:"Нақшаи беҳтарин",fact:"Воқеӣ",ex:"Хароҷот",ex1:"Рӯз",ex2:"Моҳ",ex3:"Ҳамагӣ",byname:"Аз рӯи ном",bydate:"Ҳамаи харидҳо аз рӯи сана",noexp:"Ҳоло харид нест",
  m:["январ","феврал","март","апрел","май","июн","июл","август","сентябр","октябр","ноябр","декабр"],lg:"Русский"}
 };
 var lang="ru",D={},cur=0,dirty={},timer=null,col=null;
@@ -91,7 +106,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function f(n){return (Math.round(n*100)/100).toLocaleString("ru-RU")}
 function num(v){var x=parseFloat(v);return isFinite(x)?x:0}
-function dayDate(i){return new Date(2027,0,1+i)}
+function dayDate(i){return new Date(START.getFullYear(),START.getMonth(),START.getDate()+i)}
 function pad(x){return (x<10?"0":"")+x}
 function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 function get(i){if(!D[i])D[i]={a:0,done:false,items:[]};return D[i]}
@@ -103,6 +118,27 @@ function total(){var s=0;for(var j in D)s+=num(D[j].a);return s}
 function closedCount(){var c=0;for(var j in D)if(D[j].done)c++;return c}
 function lastIdx(){var m=cur;for(var j in D)if(num(D[j].a)>0&&+j>m)m=+j;return m}
 
+var expOpen=false;
+function spent(d){var s=0;if(d)d.items.forEach(function(i){s+=num(i.p)});return s}
+function renderExp(){
+  var day=spent(D[cur]),dm=dayDate(cur),mo=0,all=0,g={},rows=[];
+  for(var j in D){var s=spent(D[j]);if(!s)continue;all+=s;var dd=dayDate(+j);
+    if(dd.getMonth()===dm.getMonth()&&dd.getFullYear()===dm.getFullYear())mo+=s;
+    D[j].items.forEach(function(i){var p=num(i.p);if(!p)return;var nm=String(i.n||"").trim(),k=nm.toLowerCase()||"—";if(!g[k])g[k]={n:nm||"—",s:0,c:0};g[k].s+=p;g[k].c++});
+    rows.push([+j,s,D[j].items.filter(function(i){return num(i.p)})])}
+  var arr=Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return b.s-a.s});
+  rows.sort(function(a,b){return a[0]-b[0]});
+  var h='<b>'+t("ex")+'</b><div class="grid3"><div><small>'+t("ex1")+'</small><b>'+f(day)+'</b></div><div><small>'+t("ex2")+'</small><b>'+f(mo)+'</b></div><div><small>'+t("ex3")+'</small><b>'+f(all)+'</b></div></div>';
+  if(!arr.length){h+='<div class="mu">'+t("noexp")+'</div>'}
+  else{
+    h+='<div class="lab2">'+t("byname")+'</div>';
+    arr.forEach(function(a){var w=Math.max(4,Math.round(a.s/all*100));h+='<div class="er"><div class="et"><span>'+esc(a.n)+' <i>×'+a.c+'</i></span><b>'+f(a.s)+'</b></div><div class="eb"><i style="width:'+w+'%"></i></div></div>'});
+    h+='<details id="dt"'+(expOpen?" open":"")+'><summary>'+t("bydate")+'</summary>';
+    rows.forEach(function(r){var dd=dayDate(r[0]);h+='<div class="dr"><div class="et"><span>'+dd.getDate()+' '+t("m")[dd.getMonth()]+'</span><b>'+f(r[1])+'</b></div>'+r[2].map(function(i){return '<div class="ln"><span>'+esc(String(i.n||"—"))+'</span><span>'+f(num(i.p))+'</span></div>'}).join("")+'</div>'});
+    h+='</details>'}
+  $("exp").innerHTML=h;
+}
+document.addEventListener("toggle",function(e){if(e.target&&e.target.id==="dt")expOpen=e.target.open},true);
 function renderTop(){
   var s=total(),rest=Math.max(0,GOAL-s),pct=Math.min(100,s/GOAL*100);
   var nm=Math.max(0,GOAL-before(cur))/(N-cur);
@@ -114,7 +150,7 @@ function renderTop(){
   $("pl").textContent=t("prog")+": "+(Math.round(pct*10)/10)+"%";
   $("pb").style.width=pct+"%";
   $("ps").textContent=closedCount()+" / "+N+" "+t("closed");
-  drawChart();
+  drawChart();renderExp();
 }
 function drawChart(){
   var W=360,H=130,P=8,last=lastIdx(),cum=0,pts=[];
@@ -142,14 +178,14 @@ function renderDay(){
   $("day").innerHTML=h;
   updTot();
 }
-function updTot(){var d=get(cur),s=0;d.items.forEach(function(i){s+=num(i.p)});var e=$("tot");if(e)e.textContent=f(s)}
+function updTot(){var d=get(cur),s=0;d.items.forEach(function(i){s+=num(i.p)});var e=$("tot");if(e)e.textContent=f(s);renderExp()}
 function go(i){cur=Math.max(0,Math.min(N-1,i));renderTop();renderDay()}
 
 var day=$("day");
 day.addEventListener("input",function(e){
   var a=e.target.dataset.a,k=e.target.dataset.i,d=get(cur);
   if(a==="amt"){d.a=num(e.target.value);touch(cur);renderTop()}
-  else if(a==="nm"){d.items[k].n=e.target.value;touch(cur)}
+  else if(a==="nm"){d.items[k].n=e.target.value;touch(cur);renderExp()}
   else if(a==="pr"){d.items[k].p=num(e.target.value);touch(cur);updTot()}
 });
 day.addEventListener("change",function(e){
@@ -170,6 +206,7 @@ $("lg").onclick=function(){lang=lang==="ru"?"tg":"ru";try{localStorage.setItem("
 
 (function(){var n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate());cur=Math.max(0,Math.min(N-1,Math.round((td-START)/864e5)))})();
 document.documentElement.lang=lang==="ru"?"ru":"tg";
+$("dp").min=iso(dayDate(0));$("dp").max=iso(dayDate(N-1));
 renderTop();renderDay();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});
