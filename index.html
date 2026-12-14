@@ -75,13 +75,26 @@ select{font:inherit;color:var(--tx);background:#111815;border:1px solid var(--li
 .xr{display:flex;gap:6px;margin-top:8px}.xr input{flex:1}
 .cr{margin-top:10px}
 .ib{display:flex;gap:12px;align-items:center}
-.ib svg{width:92px;height:auto;flex:none}
+.ib svg{width:60px;height:auto;flex:none}
 .ib>div{min-width:0;flex:1}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+.w{width:100%;max-width:640px;overflow-x:hidden}
+.c,.grid>*,.grid3>*{min-width:0;overflow-wrap:anywhere}
+input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+svg{max-width:100%}
+.it .p{width:80px}
+[hidden]{display:none!important}
+.w{padding-bottom:90px}
+#tb{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0c110f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#tb button{flex:1;background:none;border:0;padding:10px 4px;color:var(--mu);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#tb button span{font-size:20px}
+#tb button.on{color:var(--ac)}
 </style>
 </head>
 <body>
 <div class="w">
   <div class="hd"><h1 id="ttl"></h1><button class="lang" id="lg"></button></div>
+  <div id="p1">
   <div class="grid">
     <div class="c"><small id="l1"></small><b class="g" id="v1"></b></div>
     <div class="c"><small id="l2"></small><b id="v2"></b></div>
@@ -96,7 +109,8 @@ select{font:inherit;color:var(--tx);background:#111815;border:1px solid var(--li
     <div class="mu" id="lgd"></div>
   </div>
   <div class="c ch" id="ins"></div>
-  <div class="c ch" id="exp"></div>
+  </div>
+  <div id="p2" hidden>
   <div class="nav">
     <button class="nb" id="pv">‹</button>
     <div><b id="dn"></b><span id="dd"></span></div>
@@ -104,16 +118,21 @@ select{font:inherit;color:var(--tx);background:#111815;border:1px solid var(--li
   </div>
   <div class="row"><input type="date" id="dp"></div>
   <div id="day"></div>
+  <div class="c ch" id="exp" style="margin-top:16px"></div>
   <div class="c" id="wi" style="margin-top:16px"></div>
+  </div>
+  <div id="p3" hidden>
   <div class="c" id="cars" style="margin-top:12px"></div>
   <div class="c" id="bk" style="margin-top:12px"></div>
+  </div>
 </div>
+<nav id="tb"><button data-t="1"></button><button data-t="2"></button><button data-t="3"></button></nav>
 <script>
 var GOAL=70000,N=365,START=new Date(2026,11,13);
 var L={
-ru:{t:"Жадвал 365",cur:"сомони",goal:"Цель",saved:"Накоплено",left:"Осталось",norm:"Норма на этот день",prog:"Прогресс",closed:"закрыто дней",day:"День",amt:"Отложил за день, сомони",buy:"Покупки",name:"Название",add:"+ Добавить покупку",sum:"Сумма покупок",done:"День закрыт",plan:"Идеальный план",fact:"Факт",ex:"Расходы",ins:"Прогноз и этапы",fc:"При таком темпе цель будет к",fe:"раньше срока",fl:"позже срока",fd:"дн.",fz:"Отложи хотя бы раз, и появится прогноз",nxt:"Следующий этап",lft:"осталось",ms:"Пройден этап",wk:"7 дней",mon:"Месяц",st:"Серия дней",best:"Лучший день",cash:"Наличные",card:"Карта",cashin:"Из них наличными",note:"Заметка",wi:"А что если",wino:"Добавь покупки и накопления, и расчёт появится",w1:"Это примерно +",w2:"сомони в день, цель на",w3:"дн. раньше",cars:"Мои машины",cn:"Название",cp:"Цена, сомони",rate:"Курс: сомони за 1 $",cadd:"+ Добавить машину",bk:"Резервная копия",bks:"Сохранить копию",bkl:"Загрузить копию",bkn:"Копия ещё не делалась",bkw:"Последняя копия",bkd:"дн. назад",bkh:"Сохрани файл в iCloud Drive или отправь себе в Telegram. С ним данные можно перенести на новый телефон.",bkq:"Заменить данные на телефоне данными из копии?",bkok:"Данные загружены",bke:"Не удалось прочитать файл",ex1:"За день",ex2:"За месяц",ex3:"Всего",byname:"По названиям",bydate:"Все покупки по датам",noexp:"Пока нет покупок",
+ru:{t:"Жадвал 365",cur:"сомони",goal:"Цель",saved:"Накоплено",left:"Осталось",norm:"Норма на этот день",prog:"Прогресс",closed:"закрыто дней",day:"День",amt:"Отложил за день, сомони",buy:"Покупки",name:"Название",add:"+ Добавить покупку",sum:"Сумма покупок",done:"День закрыт",plan:"Идеальный план",fact:"Факт",ex:"Расходы",t1:"Главная",t2:"День",t3:"Ещё",ins:"Прогноз и этапы",fc:"При таком темпе цель будет к",fe:"раньше срока",fl:"позже срока",fd:"дн.",fz:"Отложи хотя бы раз, и появится прогноз",nxt:"Следующий этап",lft:"осталось",ms:"Пройден этап",wk:"7 дней",mon:"Месяц",st:"Серия дней",best:"Лучший день",cash:"Наличные",card:"Карта",cashin:"Из них наличными",note:"Заметка",wi:"А что если",wino:"Добавь покупки и накопления, и расчёт появится",w1:"Это примерно +",w2:"сомони в день, цель на",w3:"дн. раньше",cars:"Мои машины",cn:"Название",cp:"Цена, сомони",rate:"Курс: сомони за 1 $",cadd:"+ Добавить машину",bk:"Резервная копия",bks:"Сохранить копию",bkl:"Загрузить копию",bkn:"Копия ещё не делалась",bkw:"Последняя копия",bkd:"дн. назад",bkh:"Сохрани файл в iCloud Drive или отправь себе в Telegram. С ним данные можно перенести на новый телефон.",bkq:"Заменить данные на телефоне данными из копии?",bkok:"Данные загружены",bke:"Не удалось прочитать файл",ex1:"За день",ex2:"За месяц",ex3:"Всего",byname:"По названиям",bydate:"Все покупки по датам",noexp:"Пока нет покупок",
  m:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],lg:"Тоҷикӣ"},
-tg:{t:"Ҷадвал 365",cur:"сомонӣ",goal:"Мақсад",saved:"Андӯхта",left:"Боқӣ",norm:"Меъёр барои ин рӯз",prog:"Пешрафт",closed:"рӯзи басташуда",day:"Рӯз",amt:"Андӯхтаи рӯз, сомонӣ",buy:"Харидҳо",name:"Ном",add:"+ Иловаи харид",sum:"Ҷамъи харидҳо",done:"Рӯз баста шуд",plan:"Нақшаи беҳтарин",fact:"Воқеӣ",ex:"Хароҷот",ins:"Пешгӯӣ ва марҳилаҳо",fc:"Бо ин суръат ҳадаф то",fe:"пеш аз мӯҳлат",fl:"баъд аз мӯҳлат",fd:"рӯз",fz:"Ақалан як бор пасандоз кунед, пешгӯӣ пайдо мешавад",nxt:"Марҳилаи оянда",lft:"монд",ms:"Марҳилаи гузашта",wk:"7 рӯз",mon:"Моҳ",st:"Силсила",best:"Беҳтарин рӯз",cash:"Нақд",card:"Корт",cashin:"Аз ин нақд",note:"Қайд",wi:"Агар чунин шавад",wino:"Харид ва пасандозро илова кунед, ҳисоб пайдо мешавад",w1:"Ин тақрибан +",w2:"сомонӣ дар як рӯз, ҳадаф",w3:"рӯз пештар",cars:"Мошинҳои ман",cn:"Ном",cp:"Нарх, сомонӣ",rate:"Қурб: сомонӣ барои 1 $",cadd:"+ Иловаи мошин",bk:"Нусхаи эҳтиётӣ",bks:"Нигоҳ доштани нусха",bkl:"Боркунии нусха",bkn:"Нусха ҳоло гирифта нашудааст",bkw:"Нусхаи охирин",bkd:"рӯз пеш",bkh:"Файлро дар iCloud Drive нигоҳ доред ё ба худатон дар Telegram фиристед. Бо ин файл маълумотро ба телефони нав гузаронидан мумкин аст.",bkq:"Маълумоти телефонро бо маълумоти нусха иваз кунем?",bkok:"Маълумот бор шуд",bke:"Файлро хондан нашуд",ex1:"Рӯз",ex2:"Моҳ",ex3:"Ҳамагӣ",byname:"Аз рӯи ном",bydate:"Ҳамаи харидҳо аз рӯи сана",noexp:"Ҳоло харид нест",
+tg:{t:"Ҷадвал 365",cur:"сомонӣ",goal:"Мақсад",saved:"Андӯхта",left:"Боқӣ",norm:"Меъёр барои ин рӯз",prog:"Пешрафт",closed:"рӯзи басташуда",day:"Рӯз",amt:"Андӯхтаи рӯз, сомонӣ",buy:"Харидҳо",name:"Ном",add:"+ Иловаи харид",sum:"Ҷамъи харидҳо",done:"Рӯз баста шуд",plan:"Нақшаи беҳтарин",fact:"Воқеӣ",ex:"Хароҷот",t1:"Асосӣ",t2:"Рӯз",t3:"Бештар",ins:"Пешгӯӣ ва марҳилаҳо",fc:"Бо ин суръат ҳадаф то",fe:"пеш аз мӯҳлат",fl:"баъд аз мӯҳлат",fd:"рӯз",fz:"Ақалан як бор пасандоз кунед, пешгӯӣ пайдо мешавад",nxt:"Марҳилаи оянда",lft:"монд",ms:"Марҳилаи гузашта",wk:"7 рӯз",mon:"Моҳ",st:"Силсила",best:"Беҳтарин рӯз",cash:"Нақд",card:"Корт",cashin:"Аз ин нақд",note:"Қайд",wi:"Агар чунин шавад",wino:"Харид ва пасандозро илова кунед, ҳисоб пайдо мешавад",w1:"Ин тақрибан +",w2:"сомонӣ дар як рӯз, ҳадаф",w3:"рӯз пештар",cars:"Мошинҳои ман",cn:"Ном",cp:"Нарх, сомонӣ",rate:"Қурб: сомонӣ барои 1 $",cadd:"+ Иловаи мошин",bk:"Нусхаи эҳтиётӣ",bks:"Нигоҳ доштани нусха",bkl:"Боркунии нусха",bkn:"Нусха ҳоло гирифта нашудааст",bkw:"Нусхаи охирин",bkd:"рӯз пеш",bkh:"Файлро дар iCloud Drive нигоҳ доред ё ба худатон дар Telegram фиристед. Бо ин файл маълумотро ба телефони нав гузаронидан мумкин аст.",bkq:"Маълумоти телефонро бо маълумоти нусха иваз кунем?",bkok:"Маълумот бор шуд",bke:"Файлро хондан нашуд",ex1:"Рӯз",ex2:"Моҳ",ex3:"Ҳамагӣ",byname:"Аз рӯи ном",bydate:"Ҳамаи харидҳо аз рӯи сана",noexp:"Ҳоло харид нест",
  m:["январ","феврал","март","апрел","май","июн","июл","август","сентябр","октябр","ноябр","декабр"],lg:"Русский"}
 };
 var lang="ru",D={},cur=0,dirty={},timer=null,col=null;
@@ -153,7 +172,7 @@ function renderIns(){
   for(var k in D){var a=num(D[k].a),dd=dayDate(+k);if(dd.getMonth()===dm.getMonth()&&dd.getFullYear()===dm.getFullYear())mo+=a;if(a>best){best=a;bi=+k}}
   var sk=0,q=cur;if(!(D[q]&&num(D[q].a)>0))q--;while(q>=0&&D[q]&&num(D[q].a)>0){sk++;q--}
   var jar='<svg viewBox="0 0 100 120" width="92" style="flex:none"><defs><clipPath id="jc"><path d="M25 22h50v8c8 4 12 10 12 20v50c0 8-6 14-14 14H27c-8 0-14-6-14-14V50c0-10 4-16 12-20z"/></clipPath></defs><rect x="22" y="6" width="56" height="12" rx="4" fill="#8fa39a"/><g clip-path="url(#jc)"><rect x="0" y="0" width="100" height="120" fill="#111815"/><rect x="0" y="'+(114-fh)+'" width="100" height="'+fh+'" fill="#d4a437"/><ellipse cx="50" cy="'+(114-fh)+'" rx="40" ry="3" fill="#f5ce64"/></g><path d="M25 22h50v8c8 4 12 10 12 20v50c0 8-6 14-14 14H27c-8 0-14-6-14-14V50c0-10 4-16 12-20z" fill="none" stroke="#8fa39a" stroke-width="3"/></svg>';
-  $("ins").innerHTML='<b>'+t("ins")+'</b><div class="ib" style="margin-top:8px">'+jar+'<div>'+fc+(re?'<div>🎉 '+t("ms")+' '+f(re)+'</div>':'')+(nx?'<div class="mu">'+t("nxt")+' '+f(nx)+': '+t("lft")+' '+f(nx-s)+'</div>':'')+'</div></div><div>'+chips+'</div><div class="grid3"><div><small>'+t("wk")+'</small><b>'+f(wk)+'</b></div><div><small>'+t("mon")+'</small><b>'+f(mo)+'</b></div><div><small>'+t("st")+'</small><b>'+sk+'</b></div></div><div class="mu">'+t("best")+': '+(bi>=0?fdt(bi)+' — '+f(best):'—')+'</div><div class="mu" style="margin-top:4px">'+t("cash")+': '+f(cs)+' · '+t("card")+': '+f(Math.max(0,s-cs))+'</div>';
+  $("ins").innerHTML='<b>'+t("ins")+'</b><div class="ib" style="margin-top:8px">'+jar+'<b style="font-size:28px">'+(Math.round(pct*10)/10)+'%</b></div><div>'+chips+'</div><div class="mu" style="margin-top:8px">'+fc+'</div>'+(re?'<div class="mu">🎉 '+t("ms")+' '+f(re)+'</div>':'')+(nx?'<div class="mu">'+t("nxt")+' '+f(nx)+': '+t("lft")+' '+f(nx-s)+'</div>':'')+'<div class="grid3"><div><small>'+t("wk")+'</small><b>'+f(wk)+'</b></div><div><small>'+t("mon")+'</small><b>'+f(mo)+'</b></div><div><small>'+t("st")+'</small><b>'+sk+'</b></div></div><div class="mu">'+t("best")+': '+(bi>=0?fdt(bi)+' — '+f(best):'—')+'</div><div class="mu" style="margin-top:4px">'+t("cash")+': '+f(cs)+' · '+t("card")+': '+f(Math.max(0,s-cs))+'</div>';
 }
 function renderWi(){
   var w=$("wi"),sel=w.querySelector("select"),pv=w.querySelector("input"),cv=sel?sel.value:"",pc=pv?pv.value:"50",arr=groups(),h='<b>'+t("wi")+'</b>';
@@ -182,6 +201,13 @@ $("cars").addEventListener("click",function(e){var b=e.target.closest("button");
   if(c==="add"){var n=$("cn").value.trim(),p=num($("cp").value);if(n&&p>0){X.cars.push({n:n,p:p});saveX();renderCars()}}
   else{X.cars.splice(+c,1);saveX();renderCars()}});
 $("cars").addEventListener("change",function(e){if(e.target.id==="cx"){X.rate=num(e.target.value);saveX();renderCars()}});
+var TAB=1;try{TAB=+localStorage.getItem("zh_tab")||1}catch(e){}
+function showTab(n){TAB=n;try{localStorage.setItem("zh_tab",n)}catch(e){}
+  for(var i=1;i<=3;i++)$("p"+i).hidden=(i!==n);
+  var b=$("tb").children;for(i=0;i<3;i++)b[i].className=(i+1===n)?"on":"";
+  window.scrollTo(0,0)}
+function renderTb(){var ic=["🏠","📝","☰"],k=["t1","t2","t3"],b=$("tb").children;for(var i=0;i<3;i++)b[i].innerHTML="<span>"+ic[i]+"</span>"+t(k[i])}
+$("tb").addEventListener("click",function(e){var b=e.target.closest("button");if(b)showTab(+b.dataset.t)});
 var expOpen=false;
 function spent(d){var s=0;if(d)d.items.forEach(function(i){s+=num(i.p)});return s}
 function renderExp(){
@@ -300,12 +326,12 @@ day.addEventListener("click",function(e){
 $("pv").onclick=function(){go(cur-1)};
 $("nx").onclick=function(){go(cur+1)};
 $("dp").onchange=function(){var v=this.value.split("-");if(v.length===3){go(Math.round((new Date(+v[0],+v[1]-1,+v[2])-START)/864e5))}};
-$("lg").onclick=function(){lang=lang==="ru"?"tg":"ru";try{localStorage.setItem("zh_lang",lang)}catch(e){}document.documentElement.lang=lang==="ru"?"ru":"tg";renderTop();renderDay();renderBk()};
+$("lg").onclick=function(){lang=lang==="ru"?"tg":"ru";try{localStorage.setItem("zh_lang",lang)}catch(e){}document.documentElement.lang=lang==="ru"?"ru":"tg";renderTop();renderDay();renderBk();renderTb()};
 
 (function(){var n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate());cur=TODAY=Math.max(0,Math.min(N-1,Math.round((td-START)/864e5)))})();
 document.documentElement.lang=lang==="ru"?"ru":"tg";
 $("dp").min=iso(dayDate(0));$("dp").max=iso(dayDate(N-1));
-renderTop();renderDay();renderBk();
+renderTop();renderDay();renderBk();renderTb();showTab(TAB);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});
 </script>
